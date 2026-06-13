@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>PATINSOM | Patient Tinnitus Sound Matcher | V.MM03 Scientific</title>
+<style>
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --text:#172033; --muted:#65738a; --line:#d9e0ec;
+  --accent:#2367ff; --accent2:#0e9f6e; --warn:#fff7ed; --warnLine:#fed7aa; --warnText:#7c2d12;
+  --soft:#eef4ff; --active:#e6f0ff; --radius:18px; --danger:#b42318;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{width:min(100%,940px);margin:0 auto;padding:18px 14px 32px}.hero,.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:0 6px 18px rgba(16,32,68,.06)}.hero{background:linear-gradient(180deg,#ffffff,#eef4ff)}
+h1{margin:0 0 8px;font-size:1.5rem;line-height:1.2}
+.brand-title{margin:0;font-size:2.05rem;letter-spacing:.08em;font-weight:950;line-height:1.05;color:#0f1d3a}
+.brand-subtitle{margin-top:5px;font-size:1.08rem;font-weight:850;color:#172033}
+.brand-version{margin-top:3px;font-size:.98rem;font-weight:850;color:#2367ff;letter-spacing:.02em}
+.subtitle{color:var(--muted);line-height:1.45;font-size:.98rem;margin-top:10px}.badge{display:inline-flex;border-radius:999px;background:#edf7f3;color:#05603a;padding:6px 10px;font-size:.82rem;font-weight:850;margin-top:10px}.warning{background:var(--warn);border:1px solid var(--warnLine);color:var(--warnText);padding:12px;border-radius:14px;line-height:1.45;font-size:.92rem}.section-title{font-weight:850;margin-bottom:10px;font-size:1.06rem}.section-subtitle{color:var(--muted);font-size:.9rem;line-height:1.45;margin:-4px 0 10px}.sound-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(max-width:620px){.sound-grid{grid-template-columns:1fr}}
+.sound-btn{width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:16px;padding:14px;cursor:pointer;box-shadow:none;font-weight:750;min-height:86px}.sound-btn.active{background:var(--active);border-color:#8bb7ff;box-shadow:0 0 0 3px rgba(35,103,255,.10)}.sound-name{font-size:1rem;margin-bottom:5px}.sound-desc{color:var(--muted);font-size:.86rem;line-height:1.35;font-weight:500}label{display:block;color:var(--muted);font-size:.9rem;margin:14px 0 7px}.slider-row{display:grid;grid-template-columns:1fr 88px;gap:10px;align-items:center}input[type="range"]{width:100%;accent-color:var(--accent)}.value-pill{background:var(--soft);border:1px solid #d7e6ff;border-radius:999px;padding:6px 8px;font-weight:850;text-align:center;font-size:.86rem;white-space:nowrap}select,input[type="text"],input[type="number"]{width:100%;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--text);font:inherit}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field-grid label{margin-top:0}@media(max-width:620px){.field-grid{grid-template-columns:1fr}}
+.btnrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.btnrow.two{grid-template-columns:1fr 1fr}.btnrow.four{grid-template-columns:repeat(4,1fr)}@media(max-width:780px){.btnrow,.btnrow.two,.btnrow.four{grid-template-columns:1fr}}button{font:inherit;border:0;border-radius:14px;padding:13px 14px;font-weight:850;cursor:pointer}.primary{background:var(--accent);color:white}.secondary{background:#e8edf7;color:#172033}.green{background:var(--accent2);color:white}.danger{background:#fee4e2;color:#912018}.status{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:10px;color:var(--muted);font-size:.9rem;flex-wrap:wrap}.dot{width:10px;height:10px;border-radius:50%;background:#9ca3af;display:inline-block}.dot.live{background:#12b76a;box-shadow:0 0 0 5px rgba(18,183,106,.12)}canvas{width:100%;height:130px;display:block;border:1px solid var(--line);border-radius:14px;background:#0b1220}.summary{background:#f8fafc;border:1px dashed #c9d3e3;border-radius:14px;padding:12px;line-height:1.55;font-size:.95rem}.summary strong{color:#111827}.small{color:var(--muted);font-size:.86rem;line-height:1.45}.report-box{background:#fff;border:1px solid #cfd8e8;border-radius:14px;padding:14px;line-height:1.55;font-size:.95rem}.report-title{font-weight:900;font-size:1.08rem;margin-bottom:8px}.report-row{display:grid;grid-template-columns:210px 1fr;gap:8px;padding:7px 0;border-bottom:1px dashed #d8e0ed}.report-row:last-child{border-bottom:0}.report-label{color:#526176;font-weight:800}.report-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}.report-and-share{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(220px,.7fr);gap:12px;align-items:start}.side-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:42px}.calibration{background:#f0f9ff;border:1px solid #b9e6fe;color:#184e77;padding:12px;border-radius:14px;font-size:.9rem;line-height:1.45}.pillrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pill{background:#f1f5f9;border:1px solid #d8e0ed;border-radius:999px;padding:6px 9px;color:#475569;font-size:.82rem;font-weight:800}.measurement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:700px){.report-and-share,.measurement-grid{grid-template-columns:1fr}.side-actions{margin-top:0}.report-row{grid-template-columns:1fr}.report-label{margin-bottom:-4px}}@media print{body{background:white}.hero,.warning,.badge,.status,canvas,.small,.share-note,.btnrow,.side-actions,.report-actions,.sound-grid{display:none!important}.card{box-shadow:none;border:0}.wrap{width:100%;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <h1 class="brand-title">PATINSOM</h1>
+    <div class="brand-subtitle">Patient Tinnitus Sound Matcher</div>
+    <div class="brand-version">V.MM03 Scientific</div>
+    <div class="subtitle">A browser-based, non-diagnostic psychoacoustic tinnitus sound matching prototype. It supports self-matched pitch, relative loudness, sound quality description, minimum masking level, residual inhibition notes, and a doctor-friendly report.</div>
+    <div class="badge">Scientific terminology: approximate self-match, not clinical diagnosis</div>
+  </section>
+
+  <section class="card">
+    <div class="warning"><strong>Important limitation:</strong> This tool does not diagnose tinnitus, hearing loss, vascular disease, migraine, or any medical condition. Frequency and loudness values are approximate patient self-matches. Loudness and masking level are relative device-output percentages unless the system is calibrated with audiological equipment.</div>
+  </section>
+
+  <section class="card">
+    <div class="section-title">1. Patient information</div>
+    <p class="small" style="margin-top:-2px">All patient fields are optional. Blank fields appear as “Not provided” in the report.</p>
+    <div class="field-grid">
+      <div><label for="patientInitials">Patient initials</label><input id="patientInitials" type="text" maxlength="12" placeholder="e.g., A.B." autocomplete="off"></div>
+      <div><label for="patientSex">Sex</label><select id="patientSex"><option value="">Select</option><option value="M">M</option><option value="F">F</option><option value="Prefer not to say">Prefer not to say</option></select></div>
+      <div><label for="patientAge">Age</label><input id="patientAge" type="number" min="1" max="120" placeholder="Age"></div>
+      <div><label for="tinnitusDurationValue">Tinnitus duration</label><input id="tinnitusDurationValue" type="number" min="0" max="100" step="0.1" placeholder="Duration"></div>
+      <div><label for="tinnitusDurationUnit">Duration unit</label><select id="tinnitusDurationUnit"><option value="">Select</option><option value="Days">Days</option><option value="Weeks">Weeks</option><option value="Months">Months</option><option value="Years">Years</option></select></div>
+      <div><label for="calibrationStatus">Calibration status</label><select id="calibrationStatus"><option value="Uncalibrated browser/device output">Uncalibrated browser/device output</option><option value="Calibrated external audiological setup">Calibrated external audiological setup</option></select></div>
+      <div><label for="patientWeight">Weight, lbs</label><input id="patientWeight" type="number" min="1" max="800" step="0.1" placeholder="lbs"></div>
+      <div><label for="patientHeightFt">Height, feet</label><input id="patientHeightFt" type="number" min="1" max="8" placeholder="Feet"></div>
+      <div><label for="patientHeightIn">Height, inches</label><input id="patientHeightIn" type="number" min="0" max="11" step="1" placeholder="Inches"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title">2. Sound profile template</div>
+    <div class="section-subtitle">Choose the tinnitus-like sound pattern that best approximates the patient’s perception. Tap any card to start playback immediately. These are descriptive templates, not diagnostic labels.</div>
+    <div class="sound-grid" id="soundGrid"></div>
+    <div class="status"><span><span class="dot" id="dot"></span> <span id="statusText">Stopped</span></span><span id="activeText">No sound selected</span></div>
+  </section>
+
+  <section class="card">
+    <div class="section-title">3. Pitch matching and sound quality</div>
+    <div class="calibration">Pitch is reported as an <strong>approximate self-matched pitch</strong>. Select a stepped audiometric scale for cleaner reporting, or use the continuous logarithmic sweep for fine exploration.</div>
+
+    <label for="freqMode">Frequency matching mode</label>
+    <select id="freqMode">
+      <option value="standard">Standard audiometric steps: 125–8000 Hz</option>
+      <option value="extended">Extended high-frequency steps: 9000–16000 Hz</option>
+      <option value="continuous">Continuous logarithmic sweep: 80–16000 Hz</option>
+    </select>
+
+    <label for="pitch">Approximate matched pitch</label>
+    <div class="slider-row"><input id="pitch" type="range" min="0" max="100" value="58"><div class="value-pill" id="pitchText">4000 Hz</div></div>
+    <div class="status"><span id="freqText">Approximate self-matched pitch: 4000 Hz</span><span id="modeText">Standard audiometric step</span></div>
+
+    <label for="volume">Relative loudness match</label>
+    <div class="slider-row"><input id="volume" type="range" min="0" max="100" value="35"><div class="value-pill" id="volumeText">35%</div></div>
+    <p class="small">Relative loudness is not dB HL, dB SPL, or dB SL unless the audio chain has been externally calibrated.</p>
+
+    <div class="measurement-grid">
+      <div><label for="side">Where do you hear it?</label><select id="side"><option value="center">Both ears / center of head</option><option value="left">Mostly left ear</option><option value="right">Mostly right ear</option><option value="both">Both ears equally</option></select></div>
+      <div><label for="pulsatileQuality">Pulsatile quality</label><select id="pulsatileQuality"><option value="No clear pulse synchrony">No clear pulse synchrony</option><option value="Possibly pulse-synchronous">Possibly pulse-synchronous</option><option value="Clearly pulse-synchronous by report">Clearly pulse-synchronous by report</option></select></div>
+    </div>
+
+    <label for="noise">Noise / roughness</label><div class="slider-row"><input id="noise" type="range" min="0" max="100" value="35"><div class="value-pill" id="noiseText">35%</div></div>
+    <label for="pulse">Pulsation / modulation</label><div class="slider-row"><input id="pulse" type="range" min="0" max="100" value="35"><div class="value-pill" id="pulseText">35%</div></div>
+    <label for="sharpness">Sharpness / brightness</label><div class="slider-row"><input id="sharpness" type="range" min="0" max="100" value="55"><div class="value-pill" id="sharpnessText">55%</div></div>
+    <label for="heartRate">Pulse rate for pulsatile-like simulation</label><div class="slider-row"><input id="heartRate" type="range" min="40" max="140" value="72"><div class="value-pill" id="heartRateText">72 bpm</div></div>
+    <label for="irregularity">Fluctuation / irregularity</label><div class="slider-row"><input id="irregularity" type="range" min="0" max="100" value="20"><div class="value-pill" id="irregularityText">20%</div></div>
+    <p class="small" id="pulseReadout" style="margin:6px 0 0">Pulse timing: about 0.83 seconds between beats.</p>
+
+    <div class="btnrow"><button class="primary" id="playMatchBtn">Play tinnitus match</button><button class="secondary" id="stopBtn">Stop</button><button class="secondary" id="resetBtn">Reset</button></div>
+  </section>
+
+  <section class="card">
+    <div class="section-title">4. Minimum Masking Level, MML</div>
+    <div class="section-subtitle">Record the lowest relative masker level that makes the tinnitus perception less audible or covered. In an uncalibrated browser, this remains a relative output percentage.</div>
+    <div class="measurement-grid">
+      <div><label for="maskerType">Masker type</label><select id="maskerType"><option value="white">White noise</option><option value="pink">Pink-like noise</option><option value="narrow">Narrowband noise around matched pitch</option><option value="low">Low-frequency noise</option><option value="high">High-frequency noise</option></select></div>
+      <div><label for="maskingResponse">Masking observation</label><select id="maskingResponse"><option value="Not tested">Not tested</option><option value="Partially masked">Partially masked</option><option value="Fully masked by patient report">Fully masked by patient report</option><option value="Not masked at selected level">Not masked at selected level</option></select></div>
+    </div>
+    <label for="mml">Minimum masking level, relative output</label><div class="slider-row"><input id="mml" type="range" min="0" max="100" value="30"><div class="value-pill" id="mmlText">30%</div></div>
+    <div class="btnrow two"><button class="primary" id="playMaskerBtn">Play masker only</button><button class="secondary" id="playCombinedBtn">Play match + masker</button></div>
+  </section>
+
+  <section class="card">
+    <div class="section-title">5. Residual inhibition notes</div>
+    <div class="section-subtitle">After a masking trial, record whether the tinnitus temporarily decreases, disappears, worsens, or does not change.</div>
+    <div class="measurement-grid">
+      <div><label for="riResult">Residual inhibition result</label><select id="riResult"><option value="Not tested">Not tested</option><option value="No change">No change</option><option value="Partial temporary reduction">Partial temporary reduction</option><option value="Complete temporary suppression">Complete temporary suppression</option><option value="Temporary worsening">Temporary worsening</option></select></div>
+      <div><label for="riDuration">Approximate duration</label><input id="riDuration" type="text" placeholder="e.g., 20 seconds, 2 minutes"></div>
+    </div>
+    <label for="patientNote">Patient note</label><input id="patientNote" type="text" placeholder="Optional descriptive note">
+  </section>
+
+  <section class="card">
+    <div class="section-title">6. Optional brief impact screen</div>
+    <div class="section-subtitle">These are simple 0–10 patient ratings, not a validated THI/TFI score.</div>
+    <label for="impactAwareness">Awareness / annoyance</label><div class="slider-row"><input id="impactAwareness" type="range" min="0" max="10" value="0"><div class="value-pill" id="impactAwarenessText">0/10</div></div>
+    <label for="impactSleep">Sleep impact</label><div class="slider-row"><input id="impactSleep" type="range" min="0" max="10" value="0"><div class="value-pill" id="impactSleepText">0/10</div></div>
+    <label for="impactConcentration">Concentration impact</label><div class="slider-row"><input id="impactConcentration" type="range" min="0" max="10" value="0"><div class="value-pill" id="impactConcentrationText">0/10</div></div>
+    <label for="impactEmotion">Emotional impact</label><div class="slider-row"><input id="impactEmotion" type="range" min="0" max="10" value="0"><div class="value-pill" id="impactEmotionText">0/10</div></div>
+  </section>
+
+  <section class="card">
+    <div class="section-title">7. Live visual pattern</div>
+    <canvas id="scope" width="820" height="170"></canvas>
+    <p class="small">The visual pattern is an audio visualization only; it is not a diagnostic waveform analysis.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-title">8. Generate scientific report</div>
+    <div class="summary" id="summary"></div>
+    <div class="report-actions"><button class="green" id="generateReportBtn">Generate scientific report</button></div>
+
+    <div class="report-and-share">
+      <div id="doctorReportCard">
+        <div class="section-title" style="margin-top:14px">Doctor-friendly report</div>
+        <div class="report-box" id="doctorReport">No report generated yet.</div>
+      </div>
+      <div class="side-actions">
+        <button class="secondary" id="copyBtn">Copy report</button>
+        <button class="secondary" id="openTextBtn">Open text tab</button>
+        <button class="secondary" id="openPdfBtn">Open PDF tab</button>
+        <button class="secondary" id="whatsappBtn">WhatsApp report</button>
+        <button class="secondary" id="imessageBtn">iMessage report</button>
+        <button class="secondary" id="smsBtn">SMS report</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const SOUND_TYPES=[
+{id:"tone",name:"Tonal / ringing",desc:"A clear tone-like ringing sound."},
+{id:"hiss",name:"Broadband hiss / static",desc:"Air-like or electrical static noise."},
+{id:"buzz",name:"Buzzing / electrical",desc:"A rough vibrating or electrical buzz."},
+{id:"hum",name:"Low hum",desc:"A low engine-like or refrigerator-like hum."},
+{id:"cricket",name:"Cricket-like chirping",desc:"A fast intermittent chirp or insect-like sound."},
+{id:"pulse",name:"Pulsatile-like throb",desc:"A rhythmic throb or whoosh-like modulation."},
+{id:"whoosh",name:"Whooshing-like flow",desc:"A soft flowing or wind-like internal sound."},
+{id:"mixed",name:"Mixed complex sound",desc:"A combination of tone, hiss, and roughness."}
+];
+const STANDARD_FREQS=[125,250,500,1000,2000,3000,4000,6000,8000];
+const EXTENDED_FREQS=[9000,10000,11200,12500,14000,16000];
+const ids=["patientInitials","patientSex","patientAge","patientWeight","patientHeightFt","patientHeightIn","tinnitusDurationValue","tinnitusDurationUnit","calibrationStatus","soundGrid","freqMode","volume","pitch","noise","pulse","sharpness","side","pulsatileQuality","heartRate","irregularity","maskerType","mml","maskingResponse","riResult","riDuration","patientNote","impactAwareness","impactSleep","impactConcentration","impactEmotion","volumeText","pitchText","noiseText","pulseText","sharpnessText","heartRateText","irregularityText","mmlText","impactAwarenessText","impactSleepText","impactConcentrationText","impactEmotionText","playMatchBtn","playMaskerBtn","playCombinedBtn","stopBtn","resetBtn","generateReportBtn","openTextBtn","openPdfBtn","copyBtn","whatsappBtn","imessageBtn","smsBtn","summary","doctorReport","statusText","dot","activeText","freqText","modeText","pulseReadout","scope"];
+const els={}; ids.forEach(id=>els[id]=document.getElementById(id));
+let selectedType="tone", audioCtx=null, master=null, panner=null, analyser=null, engine=null, animationId=null, reportGenerated=false, generatedDate="", currentMode="stopped";
+function escapeHtml(t){return String(t).replace(/[&<>]/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[s]));}
+function labelFor(id){return SOUND_TYPES.find(s=>s.id===id)?.name||id;}
+function pct(id){return Number(els[id].value)/100;}
+function valOrNA(v){const t=String(v||"").trim();return t?t:"Not provided";}
+function cleanValue(id){return (els[id]?.value||"").trim();}
+function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
+function now(){return audioCtx?audioCtx.currentTime:0;}
+function ramp(param,val,t=.035){if(param&&audioCtx){param.cancelScheduledValues(now());param.setTargetAtTime(val,now(),t);}}
+function formatHz(hz){return hz>=10000 ? (hz/1000).toFixed(hz%1000===0?0:1)+" kHz" : Math.round(hz)+" Hz";}
+function getFreqInfo(){
+  const v=pct("pitch"), mode=els.freqMode.value;
+  if(mode==="standard"){
+    const idx=Math.round(v*(STANDARD_FREQS.length-1));
+    return {hz:STANDARD_FREQS[idx], label:formatHz(STANDARD_FREQS[idx]), mode:"Standard audiometric step", scale:"125–8000 Hz stepped"};
+  }
+  if(mode==="extended"){
+    const idx=Math.round(v*(EXTENDED_FREQS.length-1));
+    return {hz:EXTENDED_FREQS[idx], label:formatHz(EXTENDED_FREQS[idx]), mode:"Extended high-frequency step", scale:"9000–16000 Hz stepped"};
+  }
+  const hz=Math.round(80*Math.pow(16000/80,v));
+  return {hz, label:formatHz(hz), mode:"Continuous logarithmic sweep", scale:"80–16000 Hz continuous"};
+}
+function pitchToHz(){return getFreqInfo().hz;}
+function renderSoundButtons(){
+  els.soundGrid.innerHTML="";
+  SOUND_TYPES.forEach(s=>{
+    const b=document.createElement("button");
+    b.className="sound-btn"+(s.id===selectedType?" active":"");
+    b.innerHTML=`<div class="sound-name">${s.name}</div><div class="sound-desc">${s.desc}</div>`;
+    b.onclick=()=>{selectedType=s.id;renderSoundButtons();els.activeText.textContent=labelFor(s.id);reportGenerated=false;startMode("match");};
+    els.soundGrid.appendChild(b);
+  });
+}
+function setupAudio(){
+  if(audioCtx)return true;
+  const AudioClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioClass){alert("This browser does not support Web Audio API.");return false;}
+  audioCtx=new AudioClass();
+  master=audioCtx.createGain();
+  analyser=audioCtx.createAnalyser();
+  analyser.fftSize=2048;
+  if(audioCtx.createStereoPanner){
+    panner=audioCtx.createStereoPanner();
+    master.connect(panner).connect(analyser).connect(audioCtx.destination);
+  }else{
+    panner=null;
+    master.connect(analyser).connect(audioCtx.destination);
+  }
+  return true;
+}
+function unlockAudio(){
+  if(!setupAudio())return false;
+  try{if(audioCtx.state==="suspended")audioCtx.resume();}catch(e){}
+  try{
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    g.gain.value=0.00001;
+    o.frequency.value=440;
+    o.connect(g).connect(audioCtx.destination);
+    o.start();
+    o.stop(audioCtx.currentTime+0.03);
+  }catch(e){}
+  return true;
+}
+function createNoiseBuffer(kind="white",seconds=2){
+  const len=Math.max(1,Math.floor(audioCtx.sampleRate*seconds));
+  const buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate); const d=buf.getChannelData(0); let last=0;
+  for(let i=0;i<len;i++){
+    const w=Math.random()*2-1;
+    if(kind==="pink"){last=.97*last+.03*w;d[i]=last*3.2;}
+    else if(kind==="brown"){last=(last+.02*w)/1.02;d[i]=last*4.5;}
+    else d[i]=w;
+  }
+  return buf;
+}
+function stopAll(){
+  if(engine){
+    engine.nodes.forEach(n=>{try{n.stop(now()+.015)}catch(e){} try{n.disconnect()}catch(e){}});
+    engine.extra.forEach(n=>{try{n.disconnect()}catch(e){}});
+    engine=null;
+  }
+  currentMode="stopped"; els.statusText.textContent="Stopped"; els.dot.classList.remove("live");
+  if(animationId)cancelAnimationFrame(animationId); drawIdle();
+}
+function createToneChain(out){
+  const hz=pitchToHz(); const rough=pct("noise"), sharp=pct("sharpness"), pulse=pct("pulse"), irreg=pct("irregularity");
+  const nodes=[], extra=[];
+  function addOsc(ratio,amp,type="sine"){
+    const osc=audioCtx.createOscillator(), g=audioCtx.createGain();
+    osc.type=type; osc.frequency.value=clamp(hz*ratio,20,18000); g.gain.value=amp;
+    osc.connect(g).connect(out); osc.start(); nodes.push(osc); extra.push(g);
+    return {osc,g};
+  }
+  function addNoise(kind,amp,filterType,freq,q=.8){
+    const src=audioCtx.createBufferSource(), f=audioCtx.createBiquadFilter(), g=audioCtx.createGain();
+    src.buffer=createNoiseBuffer(kind); src.loop=true; f.type=filterType; f.frequency.value=freq; f.Q.value=q; g.gain.value=amp;
+    src.connect(f).connect(g).connect(out); src.start(); nodes.push(src); extra.push(f,g);
+    return {src,f,g};
+  }
+  if(selectedType==="tone"){addOsc(1,.72,"sine");addOsc(2,.10,"sine");addOsc(3,.04,"sine");addNoise("white",.02+rough*.08,"highpass",3000+sharp*5000,.7);}
+  if(selectedType==="hiss"){addOsc(1,.03,"sine");addNoise("white",.42+rough*.35,"highpass",1600+sharp*4200,.75);addNoise("pink",.12+rough*.15,"bandpass",5000+sharp*3500,1.2);}
+  if(selectedType==="buzz"){addOsc(1,.40,"sawtooth");addOsc(2,.18,"sawtooth");addOsc(3,.10,"square");addNoise("pink",.08+rough*.22,"bandpass",1000+sharp*3000,.9);}
+  if(selectedType==="hum"){addOsc(.35,.62,"sine");addOsc(.70,.22,"triangle");addOsc(1.05,.10,"sine");addNoise("brown",.16+rough*.18,"lowpass",220+sharp*650,.8);}
+  if(selectedType==="cricket"){addOsc(1,.32,"sine");addOsc(1.52,.20,"sine");addOsc(2.04,.12,"triangle");addNoise("white",.06+rough*.12,"bandpass",4000+sharp*5000,1.4);}
+  if(selectedType==="pulse"){addOsc(.35,.34,"sine");addOsc(.70,.20,"triangle");addNoise("brown",.28+rough*.18,"lowpass",350+sharp*700,.9);addNoise("pink",.08+rough*.08,"bandpass",800+sharp*1200,.8);}
+  if(selectedType==="whoosh"){addOsc(.55,.10,"sine");addNoise("pink",.40+rough*.22,"bandpass",450+sharp*1200,.7);addNoise("brown",.18+rough*.14,"lowpass",450+sharp*600,.8);}
+  if(selectedType==="mixed"){addOsc(1,.30,"sine");addOsc(1.8,.14,"sine");addNoise("white",.28+rough*.20,"highpass",1700+sharp*4200,.8);addNoise("pink",.15+rough*.14,"bandpass",2200+sharp*3500,1.1);}
+  if(selectedType==="cricket"){
+    const lfo=audioCtx.createOscillator(), lg=audioCtx.createGain(); lfo.type="square"; lfo.frequency.value=4+pulse*13; lg.gain.value=.18+pulse*.60; lfo.connect(lg).connect(out.gain); lfo.start(); nodes.push(lfo); extra.push(lg);
+  }
+  if(pulse>.02 || selectedType==="pulse" || selectedType==="whoosh"){
+    const lfo=audioCtx.createOscillator(), depth=audioCtx.createGain(), bias=audioCtx.createConstantSource();
+    const bpm=Number(els.heartRate.value)||72; lfo.type=selectedType==="pulse"?"square":"triangle"; lfo.frequency.value=clamp(bpm/60,0.4,3.2)*(1+irreg*.1); depth.gain.value=(selectedType==="pulse"?.75:.50)*Math.max(pulse,.12); bias.offset.value=.72-Math.max(pulse,.12)*.35;
+    lfo.connect(depth).connect(out.gain); bias.connect(out.gain); lfo.start(); bias.start(); nodes.push(lfo,bias); extra.push(depth);
+  }
+  return {nodes,extra};
+}
+function createMaskerChain(out){
+  const nodes=[], extra=[]; const type=els.maskerType.value; const hz=pitchToHz();
+  const src=audioCtx.createBufferSource(); src.buffer=createNoiseBuffer(type==="pink"?"pink":"white"); src.loop=true;
+  const f=audioCtx.createBiquadFilter(); const g=audioCtx.createGain();
+  if(type==="narrow"){f.type="bandpass"; f.frequency.value=clamp(hz,80,16000); f.Q.value=2.2;}
+  else if(type==="low"){f.type="lowpass"; f.frequency.value=850; f.Q.value=.7;}
+  else if(type==="high"){f.type="highpass"; f.frequency.value=3000; f.Q.value=.7;}
+  else {f.type="bandpass"; f.frequency.value=3500; f.Q.value=.55;}
+  g.gain.value=Math.pow(pct("mml"),1.6)*.9;
+  src.connect(f).connect(g).connect(out); src.start(); nodes.push(src); extra.push(f,g); return {nodes,extra};
+}
+function startMode(mode){
+  if(!unlockAudio())return;
+  stopAll(); currentMode=mode;
+  const out=audioCtx.createGain(); out.gain.value=Math.max(.03,Math.pow(pct("volume"),1.55)); out.connect(master);
+  engine={nodes:[], extra:[out]};
+  if(mode==="match" || mode==="combined"){
+    const c=createToneChain(out); engine.nodes.push(...c.nodes); engine.extra.push(...c.extra);
+  }
+  if(mode==="masker" || mode==="combined"){
+    const m=createMaskerChain(out); engine.nodes.push(...m.nodes); engine.extra.push(...m.extra);
+  }
+  const side=els.side.value, pan=side==="left"?-.72:side==="right"?.72:0; if(panner)panner.pan.value=pan;
+  master.gain.value=1; els.statusText.textContent=mode==="masker"?"Playing masker":mode==="combined"?"Playing match + masker":"Playing tinnitus match"; els.dot.classList.add("live"); drawLive(); updateParams(false);
+}
+function getSideText(){return els.side.options[els.side.selectedIndex].textContent;}
+function getMaskerText(){return els.maskerType.options[els.maskerType.selectedIndex].textContent;}
+function getFreqModeText(){return els.freqMode.options[els.freqMode.selectedIndex].textContent;}
+function getImpactAverage(){const vals=["impactAwareness","impactSleep","impactConcentration","impactEmotion"].map(id=>Number(els[id].value)); return (vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1)+"/10";}
+function getPatientInfo(){
+  const weightRaw=cleanValue("patientWeight"), ftRaw=cleanValue("patientHeightFt"), inchRaw=cleanValue("patientHeightIn"), durValRaw=cleanValue("tinnitusDurationValue"), durUnitRaw=els.tinnitusDurationUnit.value;
+  return {
+    initials:valOrNA(cleanValue("patientInitials")), sex:valOrNA(els.patientSex.value), age:valOrNA(cleanValue("patientAge")),
+    weight:weightRaw?`${weightRaw} lbs`:"Not provided", height:(ftRaw||inchRaw)?`${ftRaw||"Not provided"} ft ${inchRaw||"Not provided"} in`:"Not provided",
+    duration:(durValRaw||durUnitRaw)?`${durValRaw||"Not provided"} ${durUnitRaw?durUnitRaw.toLowerCase():"not provided"}`:"Not provided"
+  };
+}
+function patientRowsPlain(){const p=getPatientInfo();return ["Patient initials: "+p.initials,"Sex: "+p.sex,"Age: "+p.age,"Weight: "+p.weight,"Height: "+p.height,"Tinnitus duration: "+p.duration,"Calibration status: "+els.calibrationStatus.value];}
+function patientRowsHtml(){const p=getPatientInfo();return `<div class="report-row"><div class="report-label">Patient initials</div><div>${escapeHtml(p.initials)}</div></div><div class="report-row"><div class="report-label">Sex</div><div>${escapeHtml(p.sex)}</div></div><div class="report-row"><div class="report-label">Age</div><div>${escapeHtml(p.age)}</div></div><div class="report-row"><div class="report-label">Weight</div><div>${escapeHtml(p.weight)}</div></div><div class="report-row"><div class="report-label">Height</div><div>${escapeHtml(p.height)}</div></div><div class="report-row"><div class="report-label">Tinnitus duration</div><div>${escapeHtml(p.duration)}</div></div><div class="report-row"><div class="report-label">Calibration status</div><div>${escapeHtml(els.calibrationStatus.value)}</div></div>`;}
+function getPlainReportText(){
+  const f=getFreqInfo(); const d=generatedDate||new Date().toLocaleString();
+  return [
+    "PATINSOM Patient Tinnitus Sound Matching Report, V.MM03 Scientific",
+    "Date / time: "+d,
+    ...patientRowsPlain(),
+    "Sound profile template: "+labelFor(selectedType),
+    "Frequency matching mode: "+getFreqModeText(),
+    "Approximate self-matched pitch: "+f.label+" ("+f.hz+" Hz)",
+    "Relative loudness match: "+els.volume.value+"% device output, not calibrated dB unless stated above",
+    "Perceived location: "+getSideText(),
+    "Pulsatile quality: "+els.pulsatileQuality.value,
+    "Noise / roughness: "+els.noise.value+"%",
+    "Pulsation / modulation: "+els.pulse.value+"%",
+    "Sharpness / brightness: "+els.sharpness.value+"%",
+    "Pulse-rate simulation: "+els.heartRate.value+" bpm",
+    "Fluctuation / irregularity: "+els.irregularity.value+"%",
+    "Masker type: "+getMaskerText(),
+    "Minimum masking level, MML: "+els.mml.value+"% relative output",
+    "Masking observation: "+els.maskingResponse.value,
+    "Residual inhibition: "+els.riResult.value,
+    "Residual inhibition duration: "+valOrNA(cleanValue("riDuration")),
+    "Brief impact screen average: "+getImpactAverage(),
+    "Awareness / annoyance: "+els.impactAwareness.value+"/10",
+    "Sleep impact: "+els.impactSleep.value+"/10",
+    "Concentration impact: "+els.impactConcentration.value+"/10",
+    "Emotional impact: "+els.impactEmotion.value+"/10",
+    "Patient note: "+valOrNA(cleanValue("patientNote")),
+    "Clinical note: This report documents patient-reported tinnitus sound matching only. It is not a diagnosis. Frequency is an approximate self-match; loudness and MML are relative device-output values unless calibrated audiological equipment is used."
+  ].join("\n");
+}
+function updateDraftSummary(){
+  const f=getFreqInfo();
+  els.summary.innerHTML=`<strong>Current selection:</strong> ${escapeHtml(labelFor(selectedType))}<br><strong>Approximate self-matched pitch:</strong> ${f.label} (${f.hz} Hz) using ${escapeHtml(f.mode)}<br><strong>Relative loudness:</strong> ${els.volume.value}% device output<br><strong>Location:</strong> ${escapeHtml(getSideText())}<br><strong>Noise / roughness:</strong> ${els.noise.value}%<br><strong>Pulsation / modulation:</strong> ${els.pulse.value}%<br><strong>Sharpness:</strong> ${els.sharpness.value}%<br><strong>MML:</strong> ${els.mml.value}% relative output with ${escapeHtml(getMaskerText())}<br><strong>Residual inhibition:</strong> ${escapeHtml(els.riResult.value)}<br><strong>Impact screen average:</strong> ${getImpactAverage()}<br><strong>Status:</strong> Generate the report after final adjustment.`;
+}
+function generateReport(){
+  generatedDate=new Date().toLocaleString(); reportGenerated=true; const f=getFreqInfo();
+  els.doctorReport.innerHTML=`<div class="report-title">PATINSOM Patient Tinnitus Sound Matching Report, V.MM03 Scientific</div><div class="report-row"><div class="report-label">Date / time</div><div>${escapeHtml(generatedDate)}</div></div>${patientRowsHtml()}<div class="report-row"><div class="report-label">Sound profile template</div><div>${escapeHtml(labelFor(selectedType))}</div></div><div class="report-row"><div class="report-label">Frequency mode</div><div>${escapeHtml(getFreqModeText())}</div></div><div class="report-row"><div class="report-label">Approx. matched pitch</div><div>${escapeHtml(f.label)} (${f.hz} Hz), patient self-match</div></div><div class="report-row"><div class="report-label">Relative loudness</div><div>${els.volume.value}% device output, not calibrated dB unless stated above</div></div><div class="report-row"><div class="report-label">Perceived location</div><div>${escapeHtml(getSideText())}</div></div><div class="report-row"><div class="report-label">Pulsatile quality</div><div>${escapeHtml(els.pulsatileQuality.value)}</div></div><div class="report-row"><div class="report-label">Noise / roughness</div><div>${els.noise.value}%</div></div><div class="report-row"><div class="report-label">Pulsation / modulation</div><div>${els.pulse.value}%</div></div><div class="report-row"><div class="report-label">Sharpness / brightness</div><div>${els.sharpness.value}%</div></div><div class="report-row"><div class="report-label">Pulse-rate simulation</div><div>${els.heartRate.value} bpm</div></div><div class="report-row"><div class="report-label">Fluctuation</div><div>${els.irregularity.value}%</div></div><div class="report-row"><div class="report-label">Masker type</div><div>${escapeHtml(getMaskerText())}</div></div><div class="report-row"><div class="report-label">MML</div><div>${els.mml.value}% relative output</div></div><div class="report-row"><div class="report-label">Masking observation</div><div>${escapeHtml(els.maskingResponse.value)}</div></div><div class="report-row"><div class="report-label">Residual inhibition</div><div>${escapeHtml(els.riResult.value)}</div></div><div class="report-row"><div class="report-label">RI duration</div><div>${escapeHtml(valOrNA(cleanValue("riDuration")))}</div></div><div class="report-row"><div class="report-label">Impact average</div><div>${getImpactAverage()}</div></div><div class="report-row"><div class="report-label">Impact ratings</div><div>Awareness ${els.impactAwareness.value}/10; Sleep ${els.impactSleep.value}/10; Concentration ${els.impactConcentration.value}/10; Emotional ${els.impactEmotion.value}/10</div></div><div class="report-row"><div class="report-label">Patient note</div><div>${escapeHtml(valOrNA(cleanValue("patientNote")))}</div></div><div class="report-row"><div class="report-label">Clinical note</div><div>This report documents patient-reported tinnitus sound matching only. It is not a diagnosis. Frequency is an approximate self-match; loudness and MML are relative device-output values unless calibrated audiological equipment is used.</div></div>`;
+  updateDraftSummary(); els.doctorReport.scrollIntoView({behavior:"smooth",block:"start"}); return true;
+}
+function ensureReport(){if(!reportGenerated)return generateReport()===true;return true;}
+function openTextTab(){if(!ensureReport())return;const w=window.open("","_blank");if(!w){alert("The browser blocked the new text tab. Please allow pop-ups, then try again.");return;}w.document.open();w.document.write(`<!DOCTYPE html><html><head><title>Tinnitus Text Report</title><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>body{font-family:Arial,sans-serif;margin:20px;color:#172033}pre{white-space:pre-wrap;line-height:1.55;font-size:16px}.btn{display:inline-block;margin:12px 8px 12px 0;padding:12px 14px;border-radius:12px;background:#2367ff;color:white;text-decoration:none;font-weight:bold}</style></head><body><a class="btn" href="javascript:navigator.clipboard.writeText(document.querySelector('pre').innerText).then(()=>alert('Copied'))">Copy</a><a class="btn" href="javascript:window.print()">Print / Save</a><pre>${escapeHtml(getPlainReportText())}</pre></body></html>`);w.document.close();}
+function openPdfTab(){if(!ensureReport())return;const reportHtml=els.doctorReport.innerHTML.replace('<div class="report-title">PATINSOM Patient Tinnitus Sound Matching Report, V.MM03 Scientific</div>','').replaceAll('report-row','row').replaceAll('report-label','label');const w=window.open("","_blank");if(!w){alert("The browser blocked the PDF tab. Please allow pop-ups, then try again.");return;}w.document.open();w.document.write(`<!DOCTYPE html><html><head><title>Tinnitus PDF Report</title><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>body{font-family:Arial,sans-serif;margin:24px;color:#172033}h1{font-size:22px;margin:0 0 14px}.box{border:1px solid #cfd8e8;border-radius:12px;padding:14px}.row{display:grid;grid-template-columns:210px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid #e2e8f0}.row:last-child{border-bottom:0}.label{font-weight:bold;color:#526176}.note{margin-top:14px;color:#64748b;font-size:13px;line-height:1.5}.actions{margin-bottom:14px}.btn{display:inline-block;margin:0 8px 8px 0;padding:12px 14px;border-radius:12px;background:#2367ff;color:white;text-decoration:none;font-weight:bold}@media print{.actions{display:none}}@media(max-width:560px){.row{grid-template-columns:1fr}.label{margin-bottom:-4px}}</style></head><body><div class="actions"><a class="btn" href="javascript:window.print()">Print / Save as PDF</a><a class="btn" href="javascript:navigator.share?navigator.share({title:'Tinnitus Report',text:document.body.innerText}):alert('Use the browser share menu')">Share</a></div><h1>PATINSOM Patient Tinnitus Sound Matching Report, V.MM03 Scientific</h1><div class="box">${reportHtml}</div><div class="note">This report supports clinical communication and does not provide diagnosis.</div></body></html>`);w.document.close();}
+function isIOSDevice(){return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);}
+function openSmsComposer(){if(!ensureReport())return;const text=encodeURIComponent(getPlainReportText());const sep=isIOSDevice()?"&":"?";window.location.href="sms:"+sep+"body="+text;}
+function openIMessageComposer(){if(!ensureReport())return;const text=encodeURIComponent(getPlainReportText());if(isIOSDevice())window.location.href="sms:&body="+text;else alert("iMessage sharing works through Apple Messages on iPhone, iPad, or macOS. On this device, use SMS, WhatsApp, Copy report, or the PDF/text tab share menu.");}
+function updateParams(restart=true){
+  const f=getFreqInfo(); els.pitchText.textContent=f.label; els.freqText.textContent="Approximate self-matched pitch: "+f.label+" ("+f.hz+" Hz)"; els.modeText.textContent=f.mode;
+  ["volume","noise","pulse","sharpness","irregularity"].forEach(id=>els[id+"Text"].textContent=els[id].value+"%");
+  els.heartRateText.textContent=els.heartRate.value+" bpm"; els.mmlText.textContent=els.mml.value+"%";
+  ["impactAwareness","impactSleep","impactConcentration","impactEmotion"].forEach(id=>els[id+"Text"].textContent=els[id].value+"/10");
+  const bpm=Number(els.heartRate.value)||72; els.pulseReadout.textContent=`Pulse timing: about ${(60/bpm).toFixed(2)} seconds between beats.`;
+  if(panner){const side=els.side.value; ramp(panner.pan,side==="left"?-.72:side==="right"?.72:0,.025);}
+  reportGenerated=false; updateDraftSummary();
+  if(restart && currentMode!=="stopped")startMode(currentMode);
+}
+function resetAll(){
+  stopAll(); selectedType="tone"; els.freqMode.value="standard"; els.pitch.value=58; els.volume.value=35; els.noise.value=35; els.pulse.value=35; els.sharpness.value=55; els.side.value="center"; els.pulsatileQuality.value="No clear pulse synchrony"; els.heartRate.value=72; els.irregularity.value=20; els.maskerType.value="white"; els.mml.value=30; els.maskingResponse.value="Not tested"; els.riResult.value="Not tested"; els.riDuration.value=""; els.patientNote.value=""; ["impactAwareness","impactSleep","impactConcentration","impactEmotion"].forEach(id=>els[id].value=0); renderSoundButtons(); els.activeText.textContent=labelFor(selectedType); els.doctorReport.textContent="No report generated yet."; reportGenerated=false; updateParams(false);
+}
+function drawIdle(){const c=els.scope,ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.fillStyle="#0b1220";ctx.fillRect(0,0,w,h);ctx.strokeStyle="rgba(255,255,255,.08)";for(let i=0;i<8;i++){ctx.beginPath();ctx.moveTo(i*w/8,0);ctx.lineTo(i*w/8,h);ctx.stroke();}for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(0,i*h/4);ctx.lineTo(w,i*h/4);ctx.stroke();}ctx.strokeStyle="#8aa4c8";ctx.lineWidth=2;ctx.beginPath();for(let x=0;x<w;x++){const y=h/2+Math.sin(x*.03)*2;if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();}
+function drawLive(){if(!analyser)return;const c=els.scope,ctx=c.getContext("2d"),w=c.width,h=c.height,data=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(data);ctx.clearRect(0,0,w,h);ctx.fillStyle="#0b1220";ctx.fillRect(0,0,w,h);ctx.strokeStyle="rgba(255,255,255,.08)";for(let i=0;i<8;i++){ctx.beginPath();ctx.moveTo(i*w/8,0);ctx.lineTo(i*w/8,h);ctx.stroke();}for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(0,i*h/4);ctx.lineTo(w,i*h/4);ctx.stroke();}ctx.strokeStyle="#80b7ff";ctx.lineWidth=2.2;ctx.beginPath();const step=data.length/w;for(let x=0;x<w;x++){const sample=data[Math.floor(x*step)]/128-1,y=h/2+sample*h*.42;if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();animationId=requestAnimationFrame(drawLive);}
+["patientInitials","patientSex","patientAge","patientWeight","patientHeightFt","patientHeightIn","tinnitusDurationValue","tinnitusDurationUnit","calibrationStatus","freqMode","volume","pitch","noise","pulse","sharpness","side","pulsatileQuality","heartRate","irregularity","maskerType","mml","maskingResponse","riResult","riDuration","patientNote","impactAwareness","impactSleep","impactConcentration","impactEmotion"].forEach(id=>els[id].addEventListener((els[id].tagName==="SELECT"?"change":"input"),()=>updateParams(true)));
+els.playMatchBtn.onclick=()=>startMode("match"); els.playMaskerBtn.onclick=()=>startMode("masker"); els.playCombinedBtn.onclick=()=>startMode("combined"); els.stopBtn.onclick=stopAll; els.resetBtn.onclick=resetAll; els.generateReportBtn.onclick=generateReport; els.openTextBtn.onclick=openTextTab; els.openPdfBtn.onclick=openPdfTab; els.copyBtn.onclick=async()=>{if(!ensureReport())return;try{await navigator.clipboard.writeText(getPlainReportText());els.copyBtn.textContent="Copied";setTimeout(()=>els.copyBtn.textContent="Copy report",1200);}catch(e){alert(getPlainReportText());}}; els.whatsappBtn.onclick=()=>{if(!ensureReport())return;window.open("https://wa.me/?text="+encodeURIComponent(getPlainReportText()),"_blank");}; els.imessageBtn.onclick=openIMessageComposer; els.smsBtn.onclick=openSmsComposer;
+renderSoundButtons(); els.activeText.textContent=labelFor(selectedType); updateParams(false); drawIdle();
+</script>
+</body>
+</html>
